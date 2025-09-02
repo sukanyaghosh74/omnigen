@@ -1,0 +1,39 @@
+# Default OmniGen config
+model:
+  type: unified_transformer
+  hidden_dim: 1024
+  num_layers: 24
+  num_heads: 16
+  dropout: 0.1
+  modalities: [text, image, audio, video, mesh]
+  cross_attention: true
+
+training:
+  batch_size: 16
+  epochs: 10
+  lr: 3e-4
+  weight_decay: 0.01
+  warmup_steps: 1000
+  scheduler: cosine
+  fp16: true
+  ddp: false
+
+text:
+  max_length: 128
+  vocab_size: 32000
+
+image:
+  img_size: 256
+  patch_size: 16
+  channels: 3
+
+video:
+  num_frames: 16
+  frame_size: 128
+
+audio:
+  sample_rate: 16000
+  n_mels: 80
+
+mesh:
+  num_points: 1024
